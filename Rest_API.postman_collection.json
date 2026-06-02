@@ -1,0 +1,111 @@
+{
+  "info": {
+    "_postman_id": "3ff85616-2743-4fbc-9932-8738b69eeca0",
+    "name": "Rest_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54380118",
+    "_collection_link": "https://go.postman.co/collection/54380118-3ff85616-2743-4fbc-9932-8738b69eeca0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Post_API",
+      "item": [
+        {
+          "name": "REST_POST_VALIDATION",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status code is 201\",function(){\r",
+                  "    pm.response.to.have.status(201)\r",
+                  "});\r",
+                  "//set the expected result\r",
+                  "var requestbody = pm.request.body.raw;\r",
+                  "requestbody = JSON.parse(requestbody);\r",
+                  "console.log(requestbody);\r",
+                  "var req_name = requestbody.name;\r",
+                  "var req_job = requestbody.job;\r",
+                  "var expectedDate = new Date().toISOString();\r",
+                  "expectedDate = expectedDate.substring(0,11);\r",
+                  "\r",
+                  "//validate responsebody\r",
+                  "//extract the responsebody\r",
+                  "var responsebody = pm.response.json();\r",
+                  "console.log(responsebody);\r",
+                  "//extract the responsebody parameters\r",
+                  "var res_name = responsebody.name;\r",
+                  "var res_job = responsebody.job;\r",
+                  "var res_id = responsebody.id;\r",
+                  "res_id = parseInt(res_id);\r",
+                  "var res_createdAt = responsebody.createdAt;\r",
+                  "var res_meta_powered_by = responsebody._meta.powered_by;\r",
+                  "var res_meta_docs_url = responsebody._meta.docs_url;\r",
+                  "var res_meta_upgrade_url = responsebody._meta.upgrade_url;\r",
+                  "var res_meta_example_url = responsebody._meta.example_url;\r",
+                  "var res_meta_variant = responsebody._meta.variant;\r",
+                  "var res_meta_message = responsebody._meta.message;\r",
+                  "var res_meta_cta_label = responsebody._meta.cta.label;\r",
+                  "var res_meta_cta_url = responsebody._meta.cta.url;\r",
+                  "var res_meta_context = responsebody._meta.context;\r",
+                  "//validate responsebody parameters\r",
+                  "pm.expect(res_name).to.equals(req_name);\r",
+                  "pm.expect(res_job).to.equals(req_job);\r",
+                  "pm.expect(res_id).to.not.equals(null);\r",
+                  "pm.expect(res_createdAt).to.not.equals(null);\r",
+                  "pm.expect(res_createdAt.substring(0,11)).to.equal(expectedDate);\r",
+                  "pm.expect(res_meta_powered_by).to.equals(\"ReqRes\");\r",
+                  "pm.expect(res_meta_docs_url).to.equals(\"https://app.reqres.in/documentation\");\r",
+                  "pm.expect(res_meta_upgrade_url).to.equals(\"https://app.reqres.in/upgrade\");\r",
+                  "pm.expect(res_meta_example_url).to.equals(\"https://app.reqres.in/examples/notes-app\");\r",
+                  "pm.expect(res_meta_variant).to.equals(\"v1_a\");\r",
+                  "pm.expect(res_meta_message).to.equals(\"Your data persists here. Add auth, logs, and custom schemas to build a real backend.\");\r",
+                  "pm.expect(res_meta_cta_label).to.equals(\"See example app\");\r",
+                  "pm.expect(res_meta_cta_url).to.equals(\"https://app.reqres.in/examples/notes-app\");\r",
+                  "pm.expect(res_meta_context).to.equals(\"legacy_success\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "reqres_2fd3dde8996c4ddf99507b3dbe3fcaa0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"morpheus\",\r\n    \"job\": \"leader\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Post_Endpoint}}",
+              "host": [
+                "{{Post_Endpoint}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
